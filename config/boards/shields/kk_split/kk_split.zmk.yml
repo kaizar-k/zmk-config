@@ -1,0 +1,11 @@
+file_format: "1"
+id: kk_split
+name: KK Split
+type: shield
+requires:
+  - pro_micro
+features:
+  - keys
+siblings:
+  - kk_split_left
+  - kk_split_right

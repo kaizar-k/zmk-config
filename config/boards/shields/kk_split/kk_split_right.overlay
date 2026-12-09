@@ -1,0 +1,25 @@
+#include "kk_split.dtsi"
+
+/* Right half: same PCB flipped, controller on top (back face), chip facing up.
+   The GPIO pins land mirrored, so the pin numbers differ from the left half. */
+&default_transform {
+    col-offset = <6>;
+};
+
+&kscan0 {
+    row-gpios
+        = <&pro_micro 0  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* num row    (net P0, via jumper)  */
+        , <&pro_micro 1  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* top row    (net P1, via jumper)  */
+        , <&pro_micro 9  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* home row   (net P10) */
+        , <&pro_micro 8  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* bottom row (net P16) */
+        , <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* thumb row  (net P2)  */
+        ;
+    col-gpios
+        = <&pro_micro 7 GPIO_ACTIVE_HIGH>  /* inner  (net P14, + far thumb)  */
+        , <&pro_micro 6 GPIO_ACTIVE_HIGH>  /* index  (net P15, + home thumb) */
+        , <&pro_micro 5 GPIO_ACTIVE_HIGH>  /* middle (net P18, + near thumb) */
+        , <&pro_micro 4 GPIO_ACTIVE_HIGH>  /* ring   (net P19) */
+        , <&pro_micro 3 GPIO_ACTIVE_HIGH>  /* pinky  (net P20) */
+        , <&pro_micro 2 GPIO_ACTIVE_HIGH>  /* outer  (net P21) */
+        ;
+};
